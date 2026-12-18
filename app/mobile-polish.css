@@ -1,0 +1,123 @@
+/* Mobile polish (phones and small tablets). Layout stays the same; sizes, tap areas and bottom spacing improve. */
+@media (max-width: 860px) {
+  /* ---- Bottom spacing: nothing hides behind the Call/Book pill or the chat bubble ---- */
+  body,
+  body:has(.rhpny-chat-launcher),
+  body.sticky-cta-away {
+    padding-bottom: 0 !important;
+  }
+  footer,
+  .site-footer,
+  .artifact-root footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.sticky-cta-away footer,
+  body.sticky-cta-away .site-footer,
+  body.sticky-cta-away .artifact-root footer {
+    padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body:has(.rhpny-chat-launcher) footer,
+  body:has(.rhpny-chat-launcher) .site-footer,
+  body:has(.rhpny-chat-launcher) .artifact-root footer,
+  body.sticky-cta-away:has(.rhpny-chat-launcher) footer,
+  body.sticky-cta-away:has(.rhpny-chat-launcher) .site-footer,
+  body.sticky-cta-away:has(.rhpny-chat-launcher) .artifact-root footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  /* Chat bubble sits above the pill while it shows, and drops to the corner when the pill hides. */
+  .rhpny-chat-launcher {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+    transition: bottom 0.28s ease;
+    max-width: calc(100vw - 32px);
+  }
+  body.sticky-cta-away .rhpny-chat-launcher {
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  /* A translucent header let page text show through it while scrolling. */
+  .artifact-root [data-site-header].is-scrolled,
+  .site-header.is-scrolled {
+    background: rgba(247, 245, 239, 0.97) !important;
+  }
+
+  /* ---- Tap targets (44px) ---- */
+  .mobile-menu-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  [data-site-header] > div > a:first-child,
+  .site-header .wordmark { min-height: 44px; display: inline-flex; align-items: center; }
+  .hero-follow-btn, .partners-text-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .artifact-root a.magnetic-btn:not(.btn-pill),
+  .artifact-root a.motion-link {
+    display: inline-block;
+    padding-top: 11px;
+    padding-bottom: 11px;
+    margin-top: -11px;
+    margin-bottom: -11px;
+    background-origin: content-box;
+  }
+  .seo-crumbs a,
+  .artifact-root [aria-label="Breadcrumb"] a,
+  .blog-page nav[aria-label="Breadcrumb"] a,
+  .bp-crumbs a {
+    display: inline-block;
+    padding: 12px 6px;
+    margin: -12px -6px;
+  }
+  footer a, .site-footer a { display: inline-block; padding-top: 10px; padding-bottom: 10px; }
+  footer li, .site-footer li { margin: 0 !important; }
+  footer p a, .site-footer .legal a { padding-top: 10px; padding-bottom: 10px; }
+  .blog-page .bp-chips a, .bp-chips a { min-height: 44px; display: inline-flex; align-items: center; }
+  .blog-page summary, .bp-archive summary, .bp-toc summary { min-height: 44px; display: flex; align-items: center; }
+  [data-faq-toggle] { padding-top: 10px; padding-bottom: 10px; }
+  .artifact-root a.motion-card, .artifact-root a[class*="card"] { min-height: 44px; }
+
+  /* ---- Readable text (16px) ---- */
+  .blog-page .bp-excerpt,
+  .blog-page .bp-toc li,
+  .blog-page .bp-archive li,
+  .blog-page .bp-archive summary,
+  .blog-page .bp-byline-name,
+  .blog-page .bp-readmore,
+  .blog-page .bp-table table,
+  .blog-page .bp-disclaimer,
+  .site-footer .legal,
+  .site-newsletter-consent { font-size: 16px !important; line-height: 1.55; }
+  .blog-page .bp-meta { font-size: 15px; }
+  .artifact-root p.art-fs-13:not(.art-caps),
+  .artifact-root p.art-fs-14:not(.art-caps),
+  .artifact-root p.art-fs-15:not(.art-caps),
+  .artifact-root li.art-fs-13,
+  .artifact-root li.art-fs-14,
+  .artifact-root li.art-fs-15,
+  .artifact-root footer a.art-fs-15,
+  .artifact-root footer p { font-size: 16px !important; }
+
+  /* Hero lead on dark service heroes was 15px; 16px keeps it readable (still clamped). */
+  .artifact-root [data-site-header] + section.art-bg-dark p.art-fs-20 {
+    font-size: 16px !important;
+    line-height: 1.45 !important;
+  }
+  .seo-entity, .seo-facts p, .hero-follow-meta { font-size: 16px; }
+  /* Standalone underlined text links and related-link lists get a 44px hit area without moving the layout. */
+  .artifact-root a.art-underline {
+    display: inline-block;
+    padding-top: 11px;
+    padding-bottom: 11px;
+    margin-top: -11px;
+    margin-bottom: -11px;
+    background-origin: content-box;
+  }
+  .artifact-root a[href^="tel:"].art-inline-flex,
+  .seo-links a, .bp-chips a, nav.bp-chips a, footer a[aria-label] {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+  .seo-links a { padding-top: 0; padding-bottom: 0; }
+  footer a[aria-label] { padding-top: 0 !important; padding-bottom: 0 !important; }
+  [data-faq-toggle] { padding-top: 11px !important; padding-bottom: 11px !important; }
+  a.motion-link { display: inline-block; padding-top: 11px; padding-bottom: 11px; margin-top: -11px; margin-bottom: -11px; background-origin: content-box; }
+
+  .blog-page .bp-chips a, .bp-chips a, nav.bp-chips a { min-height: 44px !important; display: inline-flex !important; align-items: center; box-sizing: border-box; }
+  footer a, .site-footer a { min-width: 44px; }
+  nav[aria-label="Breadcrumb"], nav[aria-label="Breadcrumb"] * { font-size: 14px; }
+}

@@ -1,0 +1,92 @@
+/* Scroll-reveal + hero load motion. Transform and opacity only (no layout shift). */
+
+/* Hidden state is only ever applied by ScrollReveal.tsx (so no-JS shows everything). */
+.js-reveal .rv {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0ms), transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0ms);
+  will-change: opacity, transform;
+}
+.js-reveal .rv.rv-in {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 860px) {
+  .js-reveal .rv { transform: translate3d(0, 16px, 0); }
+}
+
+/* Hero: headline, lead and CTA rise in on load. Transform plus a tiny opacity dip, so text paints immediately (LCP safe). */
+@keyframes hero-rise {
+  from { transform: translate3d(0, 18px, 0); opacity: 0.88; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes hero-slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+.artifact-root header + section h1,
+.blog-page h1,
+.seo-landing h1 {
+  animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.artifact-root header + section h1 + p,
+.artifact-root header + section h1 + div,
+.blog-page h1 + p {
+  animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+.artifact-root header + section :is(a[href="/book"], a.btn-pill) {
+  animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.hero-premium h1 { animation: none; }
+img.hero-zoom {
+  animation: hero-slow-zoom 16s ease-out both;
+  will-change: transform;
+}
+
+/* Tactile hover and tap states */
+@media (hover: hover) {
+  .press-card, .bp-card, .blog-page .bp-grid > *, .blog-page .bp-lead > * {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+  }
+  .press-card:hover, .blog-page .bp-grid > *:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(8, 43, 50, 0.12);
+  }
+  .btn-pill, .hero-premium-btn, .hero-follow-btn, .site-newsletter-btn {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .btn-pill:hover, .hero-premium-btn:hover, .hero-follow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 74, 86, 0.22);
+  }
+}
+.btn-pill, .hero-premium-btn, .hero-follow-btn, .magnetic-btn, .motion-card, .press-card, .mobile-sticky-cta a, .mobile-menu-btn, .hn-trigger {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-pill:active, .hero-premium-btn:active, .hero-follow-btn:active, .magnetic-btn:active, .mobile-sticky-cta a:active, .mobile-menu-btn:active {
+  transform: scale(0.97);
+  transition: transform 0.08s ease;
+}
+.motion-card:active, .press-card:active { transform: translateY(-1px) scale(0.99); }
+
+/* Dropdown panel: soft fade/slide when opened */
+@keyframes hn-pop {
+  from { opacity: 0; transform: translate3d(0, -6px, 0); }
+  to { opacity: 1; transform: none; }
+}
+.hn-item[data-open="true"] > .hn-panel { animation: hn-pop 0.18s ease-out both; }
+
+/* Respect reduced motion: no movement at all. */
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .artifact-root header + section h1,
+  .artifact-root header + section h1 + p,
+  .artifact-root header + section h1 + div,
+  .artifact-root header + section :is(a[href="/book"], a.btn-pill),
+  .blog-page h1, .blog-page h1 + p, .seo-landing h1,
+  img.hero-zoom,
+  .hn-item[data-open="true"] > .hn-panel { animation: none !important; }
+  .press-card:hover, .blog-page .bp-grid > *:hover, .btn-pill:hover, .hero-premium-btn:hover, .hero-follow-btn:hover,
+  .btn-pill:active, .magnetic-btn:active, .motion-card:active, .press-card:active { transform: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

@@ -1,0 +1,24 @@
+/* New /joint (20M MUSE) page. Scoped under .muse-lp; the mockup's own small stylesheet plus guards against globals.css. */
+.muse-lp{font-family:"DM Sans",system-ui,sans-serif;color:#0B0B0B;background:#F6F3EE;width:100%;min-height:100vh;-webkit-font-smoothing:antialiased}
+.muse-lp :where(h1,h2,h3,p,ul,li,figure,blockquote,figcaption,legend,label){font-family:inherit;color:inherit;letter-spacing:normal;text-transform:none}
+.muse-lp :where(h1,h2,h3){font-weight:600}
+.muse-lp a{color:#0F4A56}
+.muse-lp a:hover{color:#0B0B0B}
+.muse-lp em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:normal}
+.muse-lp input,.muse-lp button{font:inherit}
+.muse-lp button:focus-visible,.muse-lp a:focus-visible,.muse-lp input:focus-visible{outline:3px solid #2a78d6;outline-offset:2px}
+.muse-lp .muse-choice:hover{border-color:#0B0B0B}
+.muse-lp img{max-width:100%}
+.muse-lp .m-only{display:none}
+@media (max-width:860px){
+  .muse-lp .m-only{display:flex}
+  .muse-lp .sec{padding-top:56px!important;padding-bottom:56px!important}
+  .muse-lp .h2{font-size:32px!important;margin-bottom:24px!important}
+  .muse-lp .hero{padding:32px 0 48px!important}
+  .muse-lp .card{padding:22px!important}
+  .muse-lp .price{font-size:44px!important}
+  .muse-lp .cta-row a{width:100%;justify-content:center}
+  .muse-lp .m-hide{display:none!important}
+  .muse-lp #form{padding:22px!important}
+}
+@media (max-width:420px){.muse-lp .h1{font-size:34px!important}}

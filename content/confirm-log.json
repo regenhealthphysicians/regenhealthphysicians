@@ -1,0 +1,452 @@
+[
+  {
+    "page": "home-continued",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "home-continued",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "home-continued",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "home-continued",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "home-continued",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "home-continued",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "packages",
+    "text": "Credits toward a full plan [confirm]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "packages",
+    "text": "Image-guided injection [confirm]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "packages",
+    "text": "Credits toward a full plan [confirm]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "packages",
+    "text": "Cell type: [confirm UC-MSC or MUSE]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "memberships",
+    "text": "[Confirm inclusions]",
+    "action": "hid unconfirmed element"
+  },
+  {
+    "page": "memberships",
+    "text": "[Confirm term and cancellation]",
+    "action": "hid unconfirmed element"
+  },
+  {
+    "page": "memberships",
+    "text": "[confirm]",
+    "action": "hid unconfirmed element"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "Part of your program fee credits toward stem cell therapy if you move up within the program: [confirm credit amount]. Nothing renews or rolls into membership without your separate, clear consent.",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "six-month-programs",
+    "text": "[Confirm pause policy.]",
+    "action": "hid unconfirmed element"
+  },
+  {
+    "page": "care-hair-restoration",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-hair-restoration",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-hair-restoration",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-hair-restoration",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-hair-restoration",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-hair-restoration",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-joints-and-pain",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-joints-and-pain",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-joints-and-pain",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-joints-and-pain",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-joints-and-pain",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-joints-and-pain",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-longevity",
+    "text": "A physician-selected panel based on your history and goals. [Confirm standard panel.] Results are reviewed with you in plain language.",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "care-recovery",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-recovery",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-recovery",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-recovery",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-recovery",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-recovery",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-sexual-health",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-sexual-health",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-sexual-health",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-sexual-health",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-sexual-health",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-sexual-health",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-skin-and-aesthetics",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-skin-and-aesthetics",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-skin-and-aesthetics",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-skin-and-aesthetics",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-skin-and-aesthetics",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "care-skin-and-aesthetics",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "treatment-20m-program",
+    "text": "The 20M program uses [confirm: MUSE cells / umbilical cord\u2013derived MSCs]. MUSE stands for multilineage-differentiating stress-enduring cells, a small cell group first described by researchers in 2010 and studied for its role in the body\u2019s repair processes.",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "treatment-20m-program",
+    "text": "Active cancer or a recent cancer diagnosis [confirm exclusions]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "treatment-exosomes",
+    "text": "No exosome product is approved by the FDA, and FDA has warned the public about unapproved exosome products after reports of serious adverse events. At Regen Health, exosomes are discussed only after a physician evaluation, as part of a written plan, and only from [confirm source and testing standard",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "treatment-stem-cell-therapy",
+    "text": "At Regen Health, cells come from [Revival Bio / RMLS: confirm], tested for infectious disease and processed under [confirm: AATB accreditation and FDA registration]. Your physician chooses between umbilical cord\u2013derived MSCs and MUSE cells, and decides whether delivery is by IV infusion, targeted in",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "treatment-stem-cell-therapy",
+    "text": "Active cancer or a recent cancer diagnosis [confirm exclusions]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "treatment-stem-cell-therapy",
+    "text": "Labs, a physician review and preparation so your body is ready. [Confirm phase contents.]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "treatment-stem-cell-therapy",
+    "text": "Follow-up sessions where your plan calls for them. [Confirm.]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "trust-physician-ajit-dhaliwal",
+    "text": "American Board of Internal Medicine [confirm current]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "trust-physician-ajit-dhaliwal",
+    "text": "[Confirm current]",
+    "action": "hid unconfirmed element"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "Dr. Ajit Dhaliwal founded Regen Health Physicians after regenerative treatment helped him recover from his own injury. [Confirm wording of founder story.]",
+    "action": "hid founder-story sentence pending confirmation"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-physicians-and-team",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-faq",
+    "text": "Umbilical cord tissue donated after healthy, consented births, processed by our partner laboratory. [Confirm lab and standards.]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[Verified Google review, quoted in full with the patient\u2019s written authorization]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-patient-reviews",
+    "text": "[First name, last initial]",
+    "action": "hid unverified review card"
+  },
+  {
+    "page": "trust-visit-and-contact",
+    "text": "[Confirm: step-free building entrance and elevator access.]",
+    "action": "hid unconfirmed element"
+  },
+  {
+    "page": "trust-evidence-and-safety",
+    "text": "Umbilical cord tissue donated after healthy, consented births, processed by [Revival Bio / RMLS: confirm]. [Confirm: FDA establishment registration, AATB accreditation, donor screening and infectious-disease testing, certificate of analysis for every lot.]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  },
+  {
+    "page": "trust-policies",
+    "text": "We aim to meet WCAG 2.1 AA. If anything on this site is hard to use, call (917) 419-6488 and we\u2019ll help, and fix it. [Confirm.]",
+    "action": "removed [confirm] tag, left surrounding copy"
+  }
+]
