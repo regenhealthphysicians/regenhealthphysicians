@@ -5,7 +5,7 @@ import { ADS_ACCOUNT_ID } from "@/lib/analytics";
 
 const GA_ID = "G-VDKYH4LPNW";
 const AW_ID = ADS_ACCOUNT_ID;
-const GTM_ID = "GTM-PM65979G";
+const GTM_ID = "GTM-N5CDNGRT";
 
 function loadAnalytics() {
   if (typeof window === "undefined") return;
