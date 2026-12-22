@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import "./motion.css";
-import "./reveal.css";
-import "./mobile-polish.css";
+import "../globals.css";
+import "../motion.css";
+import "../reveal.css";
+import "../mobile-polish.css";
+import "../apply-here.css";
 import Tracking, { GtmNoscript } from "@/components/Tracking";
 import ChatWidget from "@/components/ChatWidget";
 import HeaderNav from "@/components/HeaderNav";

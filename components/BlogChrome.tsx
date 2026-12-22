@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PATIENT_APPLICATION_PATH, isPatientApplicationEnabled } from "@/lib/patient-application/flag";
 import { drawerInnerHtml, groupedNavHtml } from "@/lib/headerNav";
 import { SOCIAL_PROFILES } from "@/lib/site";
 import { SOCIAL_ICON_PATHS } from "@/lib/footerSocial";
@@ -26,6 +27,11 @@ export function BlogHeader() {
             <a href="tel:+19179059661" className="header-phone">
               (917) 905-9661
             </a>
+            {isPatientApplicationEnabled() ? (
+              <a href={PATIENT_APPLICATION_PATH} className="apply-here apply-here-header" data-apply-here="true">
+                Apply Here
+              </a>
+            ) : null}
             <Link href="/book" className="btn-pill">
               Book a consultation
             </Link>

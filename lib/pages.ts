@@ -3,10 +3,11 @@ import path from "node:path";
 import { normalizeArtifactHtml } from "@/lib/optimizeHtmlImages";
 import { applyGroupedHeaderNav } from "@/lib/headerNav";
 import { injectFooterSocial } from "@/lib/footerSocial";
+import { injectApplyHereHeader } from "@/lib/applyHere";
 
 export function loadRawArtifactHtml(file: string): string {
   const fp = path.join(process.cwd(), "content/pages", `${file}.html`);
-  return injectFooterSocial(applyGroupedHeaderNav(fs.readFileSync(fp, "utf8")));
+  return injectFooterSocial(injectApplyHereHeader(applyGroupedHeaderNav(fs.readFileSync(fp, "utf8"))));
 }
 
 export function loadArtifactHtml(file: string): string {

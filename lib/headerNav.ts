@@ -1,3 +1,5 @@
+import { applyHereDrawerHtml } from "@/lib/applyHere";
+
 export type NavLink = { href: string; label: string };
 export type NavSection = { heading?: string; links: NavLink[] };
 export type NavGroup = { id: string; label: string; wide?: boolean; sections: NavSection[] };
@@ -109,7 +111,7 @@ export function drawerInnerHtml(): string {
       .join("");
     return `<details class="hn-acc"><summary>${g.label}${CHEVRON}</summary><div class="hn-acc-body">${body}</div></details>`;
   }).join("");
-  return `${acc}<a href="tel:+19179059661">(917) 905-9661</a><a href="/book" class="btn-pill">Book a consultation</a>`;
+  return `${acc}<a href="tel:+19179059661">(917) 905-9661</a><a href="/book" class="btn-pill">Book a consultation</a>${applyHereDrawerHtml()}`;
 }
 
 /** Swap the flat header nav in artifact HTML for the grouped nav and add the mobile drawer. */

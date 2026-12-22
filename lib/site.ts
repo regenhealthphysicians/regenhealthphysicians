@@ -60,6 +60,7 @@ export const AI_BOTS = [
 export const INDEXABLE_HOSTS = new Set(["regenhealthny.com", "www.regenhealthny.com"]);
 
 const NOINDEX_EXACT = new Set([
+  "/patient-application",
   "/consult",
   "/private-consult",
   "/consultation-requested",

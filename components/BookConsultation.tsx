@@ -11,7 +11,7 @@ const BookingWidget = dynamic(() => import("./BookingWidget"), {
   loading: () => <p className="book-lead">Loading available times…</p>,
 });
 
-export default function BookConsultation() {
+export default function BookConsultation({ applyHref }: { applyHref?: string }) {
   const [stage, setStage] = useState<"questions" | "calendar" | "request">("questions");
   const [values, setValues] = useState<Record<string, string | boolean>>({});
 
@@ -96,6 +96,13 @@ export default function BookConsultation() {
               <a href="tel:+19179059661">Call (917) 905-9661</a>
             </p>
             <p>Monday–Friday 10 AM–8 PM.</p>
+            {applyHref ? (
+              <p style={{ marginTop: 16 }}>
+                <a href={applyHref} className="apply-here" style={{ borderRadius: 999, textDecoration: "none" }}>
+                  Apply Here
+                </a>
+              </p>
+            ) : null}
             <p className="book-disclaimer">
               Consultations can be booked online Monday–Friday, 10 AM–8 PM Eastern.
             </p>

@@ -121,6 +121,7 @@ const RHPNY_ONE_HOP = [
 const NOINDEX_HEADER = { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" };
 const INDEX_HEADER = { key: "X-Robots-Tag", value: "index, follow" };
 const NOINDEX_SOURCES = [
+  "/patient-application",
   "/consult",
   "/consult/:path*",
   "/private-consult",
@@ -160,6 +161,8 @@ const nextConfig: NextConfig = {
   },
   // Keep main-site assets off /_next so funnel CSS/JS/fonts can use that path on the shared domain.
   assetPrefix: "/_site",
+  // The site and the patient application have separate root layouts; app/global-not-found.tsx keeps the 404 page unchanged.
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       // rhpny.com homepage goes to the new homepage (no UTMs, one hop).

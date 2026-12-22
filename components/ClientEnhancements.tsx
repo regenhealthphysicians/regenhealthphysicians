@@ -174,6 +174,8 @@ function setupSiteNav(): () => void {
       add(tel.getAttribute("href") || "tel:+19179059661", (tel.textContent || "").replace(/\s+/g, " ").trim() || "(917) 905-9661");
     }
     add("/book", "Book a consultation", "btn-pill");
+    const apply = header.querySelector<HTMLAnchorElement>("a[data-apply-here]");
+    if (apply) add(apply.getAttribute("href") || "", "Apply Here", "apply-here apply-here-drawer");
     header.appendChild(drawer);
   }
   drawer.id = drawer.id || "mobile-drawer";
