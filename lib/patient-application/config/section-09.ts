@@ -31,9 +31,14 @@ export const section09: Section = {
       ),
       other("Other orthopedic conditions"),
     ]),
-    ...AREAS.map((area) =>
-      choice(`s09.side.${area.value}`, "Which side of your body is affected?", ["09.01"], SIDES, { group: area.label, showIf: has("s09.areas", area.value) }),
-    ),
+    ...AREAS.flatMap((area): Field[] => {
+      const extra = { group: area.label, showIf: has("s09.areas", area.value) };
+      return [
+        choice(`s09.side.${area.value}`, "Which side of your body is affected?", ["09.01"], SIDES, extra),
+        longtext(`s09.symptoms.${area.value}`, "Symptoms", ["09.01"], { source: "rules", ...extra }),
+        longtext(`s09.limitations.${area.value}`, "Functional limitations", ["09.01"], { source: "rules", help: "For example, movements or tasks that are difficult.", ...extra }),
+      ];
+    }),
     yesNo("s09.injury", "Was the condition caused by an injury?", ["09.02"]),
     text("s09.injuryDate", "When did the injury occur?", ["09.02"], { help: APPROXIMATE, showIf: isYes("s09.injury") }),
     longtext("s09.injuryDetails", "Description of the injury", ["09.02"], { source: "rules", showIf: isYes("s09.injury") }),

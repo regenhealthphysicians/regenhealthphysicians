@@ -22,7 +22,7 @@ import { section16 } from "./section-16";
 import { section17 } from "./section-17";
 import { section18 } from "./section-18";
 import { section19 } from "./section-19";
-import { section20 } from "./section-20";
+import { section20, severityMissing } from "./section-20";
 import { section21 } from "./section-21";
 import { section22 } from "./section-22";
 import { section23 } from "./section-23";
@@ -50,7 +50,7 @@ const STEPS: FormDefinition["steps"] = [
 ];
 
 export const FORM_DEFINITION: FormDefinition = {
-  version: "0.5.2-preview",
+  version: "0.5.3-preview",
   steps: STEPS,
   derived: {
     isMinor: (get, ctx) => {
@@ -65,6 +65,7 @@ export const FORM_DEFINITION: FormDefinition = {
     authorityVerified: () => false,
     /** 01.04 */
     validZip: (get) => /^\d{5}(-\d{4})?$/.test(String(get("s01.postalCode") ?? "").trim()),
+    severityMissing,
     /** 23.02 */
     treatmentRecords: (get) => entries(get("s23.treatments")).some((t) => t["row.records"] === "yes"),
     /** 02.03: the chosen clinic doesn't support the chosen consultation method. */

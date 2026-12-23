@@ -133,7 +133,8 @@ describe("section 16", () => {
   });
   it("asks staff to confirm a list left blank", () => {
     expect(flags({})).toEqual(expect.arrayContaining(["16-blank", "19-blank"]));
-    expect(flags({ "s16.liver": ["jaundice"], "s19.classes": ["vitamins"] }).filter((f) => f.endsWith("-blank"))).toEqual([]);
+    const given = flags({ "s16.liver": ["jaundice"], "s19.taking": "yes", "s19.classes": ["vitamins"] });
+    for (const id of ["16-blank", "19-blank"]) expect(given).not.toContain(id);
   });
 });
 

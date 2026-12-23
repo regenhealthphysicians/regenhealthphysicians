@@ -3,8 +3,8 @@ import { OPENS } from "./routing";
 import { anyYes, APPROXIMATE, isYes, list, longtext, multi, other, text, yesNo } from "./shared";
 
 /** 14.02 */
-const procedure = (id: string, label: string, name: string): Field[] => [
-  yesNo(id, label, ["14.02"]),
+const procedure = (id: string, label: string, name: string, extra: Partial<Field> = {}): Field[] => [
+  yesNo(id, label, ["14.02"], extra),
   text(`${id}.procedure`, "Procedure", ["14.02"], { source: "rules", group: name, half: true, showIf: isYes(id) }),
   text(`${id}.date`, "Date", ["14.02"], { source: "rules", group: name, half: true, help: APPROXIMATE, showIf: isYes(id) }),
 ];
@@ -28,7 +28,9 @@ export const section14: Section = {
     yesNo("s14.scarring", "History of abnormal scarring or keloids?", ["14.01"]),
     ...procedure("s14.injections", "Previous cosmetic injections?", "Cosmetic injections"),
     ...procedure("s14.laser", "Previous laser treatments?", "Laser treatments"),
-    ...procedure("s14.surgery", "Previous cosmetic surgery?", "Cosmetic surgery"),
+    ...procedure("s14.surgery", "Previous cosmetic surgery?", "Cosmetic surgery", {
+      notes: [{ when: isYes("s14.surgery"), text: "You don’t need to enter this again under “Surgical & Hospitalization History”." }],
+    }),
     yesNo("s14.skincare", "Current prescription skincare products?", ["14.01"], {
       notes: [{ when: isYes("s14.skincare"), text: "Please add these to your list under “Medications & Supplements”." }],
     }),

@@ -1,7 +1,8 @@
 import type { Derived, FlagDefinition } from "../types";
-import { isDrawn } from "../validators";
+import { isDrawn, isEmpty } from "../validators";
 import { keptPrivate } from "./section-15";
 import { medicationConflict } from "./section-19";
+import { severityMissing } from "./section-20";
 import { confidential } from "./section-21";
 import { pendingVerification } from "./section-32";
 import { all, any, anyYes, entries, has, isNoOrUnsure, isYes, not } from "./shared";
@@ -44,6 +45,18 @@ const signatureDiffers: Derived = (get) => {
   return signature !== undefined && name !== undefined && !isDrawn(signature) && !sameName(signature, name);
 };
 
+/** G10: a safety question left blank goes to a clinician. It never blocks, and blank is never read as No. */
+const leftBlank = (...ids: string[]): Derived => (get) => ids.some((id) => isEmpty(get(id)));
+const followUp = (section: string, topic: string, when: Derived): FlagDefinition => ({
+  id: `${section}-blank`, rules: ["G10"], type: "clarification", queue: "clinician", when,
+  message: `${topic}: at least one safety question was left blank. Ask the patient; do not read a blank as No.`,
+});
+/** 18.04: diabetes chosen in section 16 answers the question. */
+const diabetesBlank: Derived = (get) => {
+  const endocrine = get("s16.endocrine");
+  return isEmpty(get("s18.diabetes")) && !(Array.isArray(endocrine) && (endocrine as unknown[]).includes("diabetes"));
+};
+
 const GENERAL_HISTORY = ["cardiovascular", "circulatory", "pulmonary", "gastrointestinal", "liver", "kidney", "endocrine", "hematological", "immune", "mental"].map((g) => `s16.${g}`);
 const anyGeneralHistory = any(...GENERAL_HISTORY.map((answered) => ({ answered })), isYes("s16.hasOther"), isYes("s16.neurological"));
 
@@ -79,8 +92,15 @@ export const FLAG_DEFINITIONS: FlagDefinition[] = [
   { id: "19.01", rules: ["19.01"], type: "clarification", queue: "clinician", when: unknownDose, message: "A medication dose is unknown or missing: clarify with the patient." },
   { id: "19.03", rules: ["19.03"], type: "review", queue: "clinician", when: any(has("s19.classes", "blood-thinners-or-anticoagulants", "antiplatelet-medications", "immunosuppressants", "biologic-medications"), anyYes("s11.immunosuppressive", "s11.biologic", "s21.immuneMedication")), message: "Blood thinner, antiplatelet or immune-suppressing medication. Do not tell the patient to stop it." },
   { id: "19.04", rules: ["19.04"], type: "clarification", queue: "clinician", when: medicationConflict, message: "Patient reports no medication here, but another answer mentions one." },
-  { id: "19-blank", rules: ["G10"], type: "clarification", queue: "clinician", when: not({ answered: "s19.classes" }), message: "No medication type chosen in the screening list: confirm that none apply." },
+  { id: "19-blank", rules: ["G10"], type: "clarification", queue: "clinician", when: leftBlank("s19.taking", "s19.classes"), message: "Medication question or screening list left blank: confirm what the patient takes and that no listed type applies." },
+  followUp("17", "Cancer history", leftBlank("s17.ever")),
+  followUp("18", "Diabetes", diabetesBlank),
+  followUp("20", "Allergies and reactions", leftBlank("s20.medication", "s20.food", "s20.latex", "s20.localAnesthetic", "s20.anesthesia", "s20.injectable", "s20.vaccine", "s20.anaphylaxis")),
+  followUp("21", "Infections and immune health", leftBlank("s21.active", "s21.fever", "s21.antibiotics", "s21.recurring", "s21.hepatitis", "s21.hiv", "s21.wounds", "s21.hospitalized", "s21.transplant", "s21.immuneMedication")),
+  followUp("22", "Surgery, implants and anesthesia", leftBlank("s22.any", "s22.pacemaker", "s22.joint", "s22.spinal", "s22.anesthesia", "s22.upcoming")),
+  followUp("24", "CONFIDENTIAL: pregnancy, breastfeeding and fertility treatment", leftBlank("s24.pregnant", "s24.breastfeeding", "s24.fertility")),
   { id: "20.02", rules: ["20.02"], type: "priority", queue: "clinician", when: severeReaction, message: "Anaphylaxis or a severe reaction: priority clinical clarification." },
+  { id: "20.02-severity", rules: ["20.02", "G10"], type: "clarification", queue: "clinician", when: severityMissing, message: "An allergy or reaction was reported without its severity: ask the patient whether it was severe." },
   { id: "21.01", rules: ["21.01"], type: "review", queue: "clinician", when: anyYes("s21.active", "s21.fever", "s21.antibiotics", "s21.recurring"), message: "Current, recent or recurring infection: clinician follow-up." },
   { id: "21.02", rules: ["21.02"], type: "review", queue: "clinician", when: confidential, message: "CONFIDENTIAL: hepatitis, HIV, transplant or immune-suppressing medication." },
   { id: "21.03", rules: ["21.03"], type: "review", queue: "clinician", when: anyYes("s21.wounds", "s21.hospitalized"), message: "Wound, skin infection or hospitalization due to infection." },

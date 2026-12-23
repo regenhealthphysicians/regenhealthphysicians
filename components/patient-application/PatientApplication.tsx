@@ -5,6 +5,7 @@ import { PATIENT_FORM } from "@/lib/patient-application/config/form";
 import { pendingVerification } from "@/lib/patient-application/config/section-32";
 import { clinicToday } from "@/lib/patient-application/config/settings";
 import { applicableSteps, evaluate, planChange, progress, toggleOption, validate, type ChangePlan } from "@/lib/patient-application/engine";
+import { isRefresh, sendProblem, type Sending } from "@/lib/patient-application/page";
 import { reviewSections } from "@/lib/patient-application/review";
 import type { Answer, Answers, Field, FieldError, Row, Section } from "@/lib/patient-application/types";
 import Confirmation, { type Receipt } from "./Confirmation";
@@ -68,12 +69,12 @@ export default function PatientApplication() {
   const [resumed, setResumed] = useState(false);
   /** Set once the patient has seen the review, so an edit can lead straight back to it. */
   const [reviewed, setReviewed] = useState(false);
-  const [sending, setSending] = useState<{ working: boolean; error?: string }>({ working: false });
+  const [sending, setSending] = useState<Sending>({ working: false });
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   /** The reference of the application being corrected. */
   const [correcting, setCorrecting] = useState<string | null>(null);
 
-  const offerRef = useRef<HTMLElement>(null);
+  const offerRef = useRef<HTMLDetailsElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const focusNext = useRef<"heading" | { path: string } | null>(null);
   const submissionKey = useRef<string | undefined>(undefined);
@@ -138,8 +139,10 @@ export default function PatientApplication() {
   useEffect(() => {
     const before = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
-    const [visit] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
-    if (visit?.type === "reload") offerRef.current?.scrollIntoView({ block: "start" });
+    if (offerRef.current && isRefresh(performance.getEntriesByType("navigation") as PerformanceNavigationTiming[])) {
+      offerRef.current.open = true;
+      offerRef.current.scrollIntoView({ block: "start" });
+    }
     return () => {
       window.history.scrollRestoration = before;
     };
@@ -261,7 +264,7 @@ export default function PatientApplication() {
     if (inFlight.current) return;
     const found = validate(form, answers, ctx);
     if (found.length) return showErrors(found);
-    if (uploading) return setSending({ working: false, error: "A file is still uploading. Please wait until it finishes, or cancel it." });
+    if (uploading) return setSending({ working: false, waiting: true });
     inFlight.current = true;
     setSending({ working: true });
     const res = await send("submit", { submissionKey: submissionKey.current, answers });
@@ -302,7 +305,7 @@ export default function PatientApplication() {
       confirmLabel: reminder.leave,
       cancelLabel: reminder.stay,
       onConfirm: () => goTo(following.number),
-      onStay: () => afterDialog(() => focusField(sections[0].fields[0].id)),
+      onStay: () => afterDialog(() => focusField(reminder.focus)),
     });
   }
 
@@ -446,8 +449,9 @@ export default function PatientApplication() {
           </button>
         </form>
   );
-  // Shown in full above the questions on the first step, where someone returning to the page will look for it.
+  // One line above the questions on the first step, where someone returning to the page will look for it.
   const offerResume = step === 1 && !resumed;
+  const problem = sendProblem(sending, uploading);
   const isDone = (n: number) => bar.done.includes(n);
 
   if (receipt) return <Confirmation receipt={receipt} onCorrect={correct} />;
@@ -497,10 +501,10 @@ export default function PatientApplication() {
         </div>
 
         {offerResume ? (
-          <section ref={offerRef} className="pa-resume pa-resume-offer" aria-labelledby="pa-resume-title">
-            <h2 id="pa-resume-title">Saved an application earlier? Enter your code to continue</h2>
+          <details ref={offerRef} className="pa-resume pa-resume-offer">
+            <summary>Saved an application earlier?</summary>
             {resumeForm}
-          </section>
+          </details>
         ) : null}
 
         <form
@@ -592,9 +596,9 @@ export default function PatientApplication() {
             </section>
           ))}
 
-          {sending.error ? (
+          {problem ? (
             <p className="pa-error" role="alert">
-              {sending.error}
+              {problem}
             </p>
           ) : null}
           <div className="pa-actions">

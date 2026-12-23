@@ -84,6 +84,11 @@ export type Field = {
   auto?: "today";
   options?: Option[];
   showIf?: Condition;
+  /**
+   * 16.03: while "when" holds, another section already gives this answer. The question is hidden, and an earlier answer of
+   * "value" agrees with it, so that answer is set aside without asking instead of being removed (G03 "mark inactive").
+   */
+  settled?: { when: Condition; value: string };
   /** Applies only while the field is visible. Hidden fields are never required (G07). */
   required?: boolean | Condition;
   requiredMessage?: string;
@@ -126,7 +131,7 @@ export type Section = {
   fields: Field[];
   checks?: Check[];
   /** Asked once when leaving the step; the patient may always continue. */
-  reminder?: { when: Condition; title: string; message: string; stay: string; leave: string };
+  reminder?: { when: Condition; title: string; message: string; stay: string; leave: string; /** Where "stay" goes. */ focus: string };
 };
 
 export type Step = { number: number; title: string };

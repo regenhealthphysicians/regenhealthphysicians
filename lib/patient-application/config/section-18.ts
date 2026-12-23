@@ -11,7 +11,10 @@ export const section18: Section = {
   step: 5,
   rules: ["18.01", "18.04"],
   fields: [
-    yesNo("s18.diabetes", "Diagnosed with diabetes?", ["18.01", "18.04"], { showIf: not(chosenAbove) }),
+    yesNo("s18.diabetes", "Diagnosed with diabetes?", ["18.01", "18.04", "16.03"], {
+      showIf: not(chosenAbove),
+      settled: { when: chosenAbove, value: "yes" },
+    }),
     text("s18.type", "Type of diabetes", ["18.01"], { half: true, showIf: diabetes }),
     text("s18.date", "Date of diagnosis", ["18.01"], { half: true, help: APPROXIMATE, showIf: diabetes }),
     yesNo("s18.insulin", "Currently using insulin?", ["18.02"], { showIf: diabetes }),

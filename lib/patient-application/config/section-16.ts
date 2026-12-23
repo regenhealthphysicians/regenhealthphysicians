@@ -15,9 +15,9 @@ const details = (prefix: string, extra: Partial<Field> = {}): Field[] => [
 /**
  * 16.03: diagnoses that another section describes. Their details are asked there only. The note tells the patient where.
  */
-const ELSEWHERE: Record<string, { unless?: Condition; text: string; link?: string }> = {
+const ELSEWHERE: Record<string, { unless?: Condition; /** The date is asked in the other section. */ dated?: true; text: string; link?: string }> = {
   "autoimmune-disorders": { text: "Please give the details of your autoimmune disorder once, under “Autoimmune & Chronic Inflammatory Conditions”.", link: "11" },
-  "inflammatory-bowel-disease": { text: "Please also answer the questions under “Autoimmune & Chronic Inflammatory Conditions”.", link: "11" },
+  "inflammatory-bowel-disease": { dated: true, text: "Please name this diagnosis and give its date once, under “Autoimmune & Chronic Inflammatory Conditions”.", link: "11" },
   diabetes: { text: "We’ll ask about your diabetes once, under “Diabetes & Metabolic Health” below." },
   "hormonal-imbalances": { unless: isYes("s15.imbalance"), text: "You already told us about a hormonal imbalance under “Sexual & Hormonal Wellness”. You can change it there.", link: "15" },
 };
@@ -39,8 +39,9 @@ function group(id: string, label: string, options: Option[], extra: Partial<Fiel
       .filter((o) => !DESCRIBED_ELSEWHERE.includes(o.value))
       .flatMap((o) => {
         const chosen = has(field, o.value);
-        const { unless } = ELSEWHERE[o.value] ?? {};
-        return details(`${field}.${o.value === "other" ? "other-diagnoses" : o.value}`, { group: o.label, showIf: unless ? all(chosen, not(unless)) : chosen });
+        const { unless, dated } = ELSEWHERE[o.value] ?? {};
+        return details(`${field}.${o.value === "other" ? "other-diagnoses" : o.value}`, { group: o.label, showIf: unless ? all(chosen, not(unless)) : chosen })
+          .filter((f) => !(dated && f.id.endsWith(".date")));
       }),
   ];
 }

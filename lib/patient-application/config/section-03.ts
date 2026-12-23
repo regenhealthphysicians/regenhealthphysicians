@@ -12,6 +12,7 @@ export const section03: Section = {
     message: "Your areas of concern decide which questions we ask next. You can continue without choosing one.",
     stay: "Choose a concern",
     leave: "Continue without choosing",
+    focus: "s03.reasons",
   },
   fields: [
     {

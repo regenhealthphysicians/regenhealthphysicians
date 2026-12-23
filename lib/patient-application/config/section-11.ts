@@ -14,8 +14,11 @@ export const section11: Section = {
   showIf: OPENS["11"],
   intro: "These concerns require individual physician review.",
   fields: [
-    yesNo("s11.diagnosed", "Have you been diagnosed with an autoimmune or inflammatory disorder?", ["11.01"], { showIf: not(inflammatoryDiagnosisElsewhere) }),
-    text("s11.diagnosis", "What is your diagnosis?", ["11.01", "16.03"], { half: true, showIf: diagnosed }),
+    yesNo("s11.diagnosed", "Have you been diagnosed with an autoimmune or inflammatory disorder?", ["11.01", "16.03"], {
+      showIf: not(inflammatoryDiagnosisElsewhere),
+      settled: { when: inflammatoryDiagnosisElsewhere, value: "yes" },
+    }),
+    text("s11.diagnosis", "What is your diagnosis?", ["11.01", "16.03"], { half: true, help: "If you have more than one, list each.", showIf: diagnosed }),
     text("s11.date", "When were you diagnosed?", ["11.01"], { half: true, help: APPROXIMATE, showIf: diagnosed }),
     yesNo("s11.flare", "Are you currently experiencing a flare-up?", ["11.02"], { showIf: mayApply }),
     longtext("s11.flareSymptoms", "Current symptoms", ["11.02"], { source: "rules", showIf: isYes("s11.flare") }),

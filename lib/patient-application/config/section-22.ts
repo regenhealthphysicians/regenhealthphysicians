@@ -21,7 +21,11 @@ export const section22: Section = {
   fields: [
     yesNo("s22.any", "Have you had any surgery or significant hospitalization?", ["22.01"], {
       source: "default",
-      notes: [{ when: reportedEarlier, text: "You told us about a surgery or hospital stay earlier. Please add it to the list below." }],
+      notes: [
+        { when: reportedEarlier, text: "You told us about a surgery or hospital stay earlier. Please add it to the list below." },
+        { when: isYes("s14.surgery"), text: "You already told us about cosmetic surgery under “Skin Health & Aesthetics”. You don’t need to add it here again.", link: "14" },
+        { when: isYes("s13.transplant"), text: "You already told us about a hair transplant under “Hair Restoration”. You don’t need to add it here again.", link: "13" },
+      ],
     }),
     {
       id: "s22.entries", label: "Your surgeries and hospitalizations", help: "Add one entry for each.", type: "rows", source: "rules", rowLabel: "Entry",

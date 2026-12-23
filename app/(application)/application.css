@@ -144,8 +144,9 @@
 .pa-review { list-style: none; margin: 20px 0 0; padding: 0; }
 .pa-review li { border-top: 1px solid var(--border); }
 .pa-review-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.pa-review-toggle { appearance: none; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 52px; padding: 12px 0; border: 0; background: none; font: inherit; font-size: 17px; color: var(--petrol-deep); text-align: left; cursor: pointer; }
-.pa-review-toggle::before { content: "+"; width: 14px; }
+.pa-review-toggle { appearance: none; position: relative; flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; min-height: 52px; padding: 12px 0 12px 26px; border: 0; background: none; font: inherit; font-size: 17px; color: var(--petrol-deep); text-align: left; cursor: pointer; }
+/* Outside the wrapping line, so a long title never leaves the sign alone above it. */
+.pa-review-toggle::before { content: "+"; position: absolute; left: 0; }
 .pa-review-toggle[aria-expanded="true"]::before { content: "–"; }
 .pa-review-toggle:hover span { text-decoration: underline; }
 .pa-review-toggle small { font-size: 15px; color: var(--muted); }
@@ -164,8 +165,8 @@
 .pa-code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .pa-code { font-weight: 500; font-size: clamp(20px, 6.2vw, 34px); line-height: 1.3; letter-spacing: 0.05em; white-space: nowrap; color: var(--petrol-deep); user-select: all; }
 .pa-resume { margin-top: 16px; font-size: 16px; }
-.pa-resume-offer { margin: 0 0 32px; padding: 20px 24px; border: 1px solid var(--border); border-radius: 16px; background: var(--ivory); scroll-margin-top: 24px; }
-.pa-resume-offer h2 { margin: 0; font-family: inherit; font-size: 19px; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--petrol-deep); }
+.pa-resume-offer { margin: 0 0 12px; scroll-margin-top: 24px; }
+.pa-resume-offer[open] { margin-bottom: 32px; padding: 8px 24px 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--ivory); }
 .pa-resume summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--petrol); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .pa-resume .pa-field { max-width: 340px; margin: 12px 0 16px; }
 
@@ -185,7 +186,8 @@
   .pa-steps { display: none; }
 }
 @media (max-width: 640px) {
-  .pa-code-box, .pa-resume-offer { padding: 16px; }
+  .pa-code-box { padding: 16px; }
+  .pa-resume-offer[open] { padding: 4px 16px 16px; }
   .pa-wrap { padding: 0 16px; }
   .pa-main { padding: 36px 0 64px; }
   .pa-card { padding: 24px 18px; border-radius: 20px; }

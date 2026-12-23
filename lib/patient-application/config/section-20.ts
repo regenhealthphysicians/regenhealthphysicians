@@ -1,14 +1,36 @@
-import type { Section } from "../types";
-import { anyYes, choice, isYes, list, text, yesNo } from "./shared";
+import type { Derived, Section } from "../types";
+import { isEmpty } from "../validators";
+import { anyYes, choice, entries, isYes, list, text, yesNo } from "./shared";
 
 /** 20.02: severe reactions to these need priority clarification. */
-export const REACTIONS = ["s20.medication", "s20.localAnesthetic", "s20.anesthesia", "s20.injectable", "s20.vaccine"];
+const REACTIONS = ["s20.medication", "s20.localAnesthetic", "s20.anesthesia", "s20.injectable", "s20.vaccine"];
+
+const REPORTED = [...REACTIONS, "s20.food", "s20.latex"];
+
+/**
+ * 20.02 depends on the severity, so a missing one is never read as "not severe". An entry doesn't say which question it
+ * answers, so the entries that give a severity are counted against the questions answered Yes.
+ */
+export const severityMissing: Derived = (get) => {
+  const list = entries(get("s20.allergies")).filter((row) => Object.values(row).some((v) => !isEmpty(v)));
+  const rated = list.filter((row) => !isEmpty(row["row.severity"])).length;
+  const yes = REPORTED.filter((id) => get(id) === "yes").length;
+  return rated < list.length || rated < Math.max(yes, get("s20.anaphylaxis") === "yes" ? 1 : 0);
+};
 
 export const section20: Section = {
   number: "20",
   title: "Allergies & Adverse Reactions",
   step: 6,
   rules: ["20.01"],
+  reminder: {
+    when: { derived: "severityMissing" },
+    title: "Add how severe each reaction was?",
+    message: "You told us about an allergy or reaction. Please add an entry for each one and choose its severity, or “Unknown”. You can also continue without it.",
+    stay: "Add severity",
+    leave: "Continue without it",
+    focus: "s20.allergies",
+  },
   fields: [
     yesNo("s20.medication", "Medication allergies?", ["20.01"]),
     yesNo("s20.food", "Food allergies?", ["20.01", "20.03"]),
@@ -21,7 +43,7 @@ export const section20: Section = {
     yesNo("s20.anaphylaxis", "History of anaphylaxis?", ["20.01", "20.02"]),
     {
       id: "s20.allergies", label: "Your allergies and reactions", help: "Add one entry for each.", type: "rows", source: "rules", rowLabel: "Allergy",
-      rules: ["20.01"], showIf: anyYes(...REACTIONS, "s20.food", "s20.latex", "s20.anaphylaxis"),
+      rules: ["20.01"], showIf: anyYes(...REPORTED, "s20.anaphylaxis"),
       row: [
         text("row.allergen", "Allergen", ["20.01"], { half: true }),
         text("row.reaction", "Type of reaction", ["20.01"], { half: true }),

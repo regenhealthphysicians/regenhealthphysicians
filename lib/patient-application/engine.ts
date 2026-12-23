@@ -116,6 +116,7 @@ export function compileForm(def: FormDefinition): CompiledForm {
   for (const section of sections) {
     verify(`Section ${section.number}`, section.showIf);
     verify(`Section ${section.number} reminder`, section.reminder?.when);
+    if (section.reminder && !fields.has(section.reminder.focus)) throw new Error(`Section ${section.number} reminder: unknown field ${section.reminder.focus}`);
     for (const c of section.checks ?? []) {
       verify(c.id, c.when);
       verify(c.id, c.mustHold);
@@ -124,6 +125,7 @@ export function compileForm(def: FormDefinition): CompiledForm {
     for (const field of section.fields) {
       verify(field.id, field.showIf);
       verify(field.id, field.required);
+      verify(field.id, field.settled?.when);
       for (const x of [...(field.labelWhen ?? []), ...(field.notes ?? [])]) verify(field.id, x.when);
       for (const { link } of field.notes ?? []) {
         if (link && !sections.some((s) => s.number === link && s.step <= section.step)) throw new Error(`${field.id}: can't link to section ${link}`);
@@ -293,6 +295,8 @@ export function planChange(
   const removed: ChangePlan["removed"] = [];
   for (const [id, { field, section }] of form.fields) {
     if (id in next && !after.fieldVisible(id)) {
+      // Nothing is lost: another section says the same. Hidden answers are never sent, and this one returns if that changes.
+      if (field.settled && next[id] === field.settled.value && after.test(field.settled.when)) continue;
       // An answer that was hidden already isn't lost because of this change, so it isn't mentioned.
       if (!isEmpty(next[id]) && before.fieldVisible(id)) removed.push({ fieldId: id, label: fullLabel(field, before.label(field)), sectionTitle: section.title });
       delete next[id];
