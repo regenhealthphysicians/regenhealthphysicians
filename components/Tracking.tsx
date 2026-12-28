@@ -5,7 +5,20 @@ import { ADS_ACCOUNT_ID } from "@/lib/analytics";
 
 const GA_ID = "G-VDKYH4LPNW";
 const AW_ID = ADS_ACCOUNT_ID;
-const GTM_ID = "GTM-N5CDNGRT";
+const GTM_ID = "GTM-58X9MX83";
+
+/** Load the GTM container once per page view, whichever caller gets there first (sitewide loader or /joint). */
+export function loadGtm() {
+  if (document.querySelector("script[data-rhpny-gtm]")) return;
+  const w = window as Window & { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  const gtm = document.createElement("script");
+  gtm.async = true;
+  gtm.dataset.rhpnyGtm = "true";
+  gtm.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  document.head.appendChild(gtm);
+}
 
 function loadAnalytics() {
   if (typeof window === "undefined") return;
@@ -29,12 +42,7 @@ function loadAnalytics() {
   ga.dataset.rhpnyAnalytics = "true";
   document.head.appendChild(ga);
 
-  const gtm = document.createElement("script");
-  gtm.async = true;
-  gtm.dataset.rhpnyAnalytics = "true";
-  gtm.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-  document.head.appendChild(gtm);
-  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  loadGtm();
 }
 
 export default function Tracking() {
