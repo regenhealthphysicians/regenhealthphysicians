@@ -22,7 +22,7 @@ export default function BookConsultation() {
             <h2>What happens next</h2>
             <ul>
               <li>Answer a few questions so the care team can prepare</li>
-              <li>Choose a time, or send a request if you’d rather we call you</li>
+              <li>Choose a time, or call us if you’d rather talk first</li>
               <li>Your consultation, in person or by phone</li>
               <li>If you’re a fit, a written plan with costs</li>
               <li>No obligation at any point</li>
