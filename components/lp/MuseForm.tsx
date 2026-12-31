@@ -62,7 +62,7 @@ function confirmedUrl(payload: unknown): string {
     if (end) params.set("end", end);
   }
   const q = params.toString();
-  return "/joint/confirmed" + (q ? "?" + q : "");
+  return "/joint-confirmed" + (q ? "?" + q : "");
 }
 
 export default function MuseForm() {
