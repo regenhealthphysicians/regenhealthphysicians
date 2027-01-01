@@ -4,7 +4,7 @@ import { normalizeArtifactHtml } from "@/lib/optimizeHtmlImages";
 import { applyGroupedHeaderNav } from "@/lib/headerNav";
 import { injectFooterSocial } from "@/lib/footerSocial";
 
-const PROGRAM_CONTENTS = "5 million MUSE cells, 20 million MSCs and exosomes";
+const PROGRAM_CONTENTS = "5 million MUSE cells, 20 million MSCs and 400 billion exosomes";
 
 /** Jan 2027: the old 20M program is now the MUSE Combo Program. Research mentions of 20 million cells are left alone. */
 export function applyProgramNames(html: string): string {
