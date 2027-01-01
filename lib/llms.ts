@@ -47,7 +47,7 @@ ${SOCIAL_PROFILES.map((p) => `- ${p.label}: ${p.href}`).join("\n")}
 ## Treatments
 
 - [Stem cell therapy](${SITE_ORIGIN}/treatments/stem-cell-therapy): Planned by a physician after an evaluation. Not FDA-approved to treat any condition.
-- [The 20M program](${SITE_ORIGIN}/treatments/20m-program): A physician-directed plan with labs, a written plan, an outpatient infusion, and follow-ups at 1, 3 and 6 months.
+- [The MUSE Combo Program](${SITE_ORIGIN}/treatments/20m-program): A physician-directed plan with labs, a written plan, an outpatient infusion, and follow-ups at 1, 3 and 6 months.
 - [PRP therapy](${SITE_ORIGIN}/treatments/prp): Prepared from your own blood with FDA-cleared devices. Use for the purposes described on the site is not FDA-approved.
 - [Exosomes](${SITE_ORIGIN}/treatments/exosomes): Discussed only after a physician evaluation. No exosome product is FDA-approved to treat any condition.
 - [Peptide therapy](${SITE_ORIGIN}/treatments/peptide-therapy): Prescribed only when a physician decides it belongs in your plan, and dispensed by a licensed pharmacy.
