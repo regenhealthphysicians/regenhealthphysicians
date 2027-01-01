@@ -108,30 +108,19 @@ export function siteGraph() {
 export function physicianSchema() {
   return {
     "@context": "https://schema.org",
-    // Person carries the individual's properties (honorific, jobTitle, alumniOf, worksFor); Physician adds the medical type.
-    "@type": ["Person", "Physician"],
+    "@type": "Person",
     "@id": PHYSICIAN_ID,
     name: "Ajit Dhaliwal, MD, MBA",
     alternateName: "Ajitpal Dhaliwal",
     honorificPrefix: "Dr.",
     honorificSuffix: "MD, MBA",
-    jobTitle: "Founder",
+    jobTitle: "Founder and CEO",
     url: absoluteUrl("/physician/ajit-dhaliwal"),
     image: absoluteAsset("/images/team/ajit-dhaliwal.webp"),
     worksFor: { "@id": CLINIC_ID },
-    medicalSpecialty: "InternalMedicine",
-    alumniOf: { "@type": "CollegeOrUniversity", name: "Quantic School of Business and Technology" },
-    hasCredential: [
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "BoardCertification",
-        recognizedBy: { "@type": "Organization", name: "American Board of Internal Medicine" },
-      },
-      {
-        "@type": "EducationalOccupationalCredential",
-        credentialCategory: "MedicalLicense",
-        recognizedBy: { "@type": "AdministrativeArea", name: "New York" },
-      },
+    alumniOf: [
+      { "@type": "CollegeOrUniversity", name: "Royal College of Surgeons in Ireland" },
+      { "@type": "CollegeOrUniversity", name: "Quantic School of Business and Technology" },
     ],
   };
 }
