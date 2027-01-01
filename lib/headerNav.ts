@@ -28,7 +28,7 @@ export const NAV_GROUPS: NavGroup[] = [
       {
         links: [
           { href: "/treatments/stem-cell-therapy", label: "Stem cell therapy" },
-          { href: "/treatments/20m-program", label: "The 20M program" },
+          { href: "/treatments/20m-program", label: "The MUSE Combo Program" },
           { href: "/treatments/prp", label: "PRP therapy" },
           { href: "/treatments/exosomes", label: "Exosomes" },
           { href: "/treatments/peptide-therapy", label: "Peptide therapy" },
