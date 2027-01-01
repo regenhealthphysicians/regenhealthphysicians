@@ -28,12 +28,12 @@ export default function HomePhysicianTrust() {
           <blockquote>“Medicine should be personal, precise and accountable.”</blockquote>
           <dl className="hp-creds">
             <div>
-              <dt>Board certification</dt>
-              <dd>American Board of Internal Medicine</dd>
+              <dt>Medical training</dt>
+              <dd>MD, Royal College of Surgeons in Ireland</dd>
             </div>
             <div>
-              <dt>License</dt>
-              <dd>New York State medical license</dd>
+              <dt>Residency</dt>
+              <dd>Internal medicine, Mount Sinai</dd>
             </div>
             <div>
               <dt>Business training</dt>
@@ -45,9 +45,9 @@ export default function HomePhysicianTrust() {
             </div>
           </dl>
           <ul className="hp-points">
-            <li>Reviews imaging before recommending treatment.</li>
-            <li>Puts every plan in writing.</li>
-            <li>Tells patients when surgery or another specialist is the better path.</li>
+            <li>Our clinicians review imaging before recommending treatment.</li>
+            <li>We put every plan in writing.</li>
+            <li>We tell patients when surgery or another specialist is the better path.</li>
           </ul>
           <a className="hp-btn" href="/book">
             Book a consultation
