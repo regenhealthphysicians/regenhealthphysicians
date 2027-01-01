@@ -67,7 +67,7 @@ export function clinicOrganization() {
       { "@type": "MedicalProcedure", name: "Stem cell therapy", url: absoluteUrl("/treatments/stem-cell-therapy") },
       { "@type": "MedicalProcedure", name: "PRP therapy", url: absoluteUrl("/treatments/prp") },
       { "@type": "MedicalProcedure", name: "Exosome therapy", url: absoluteUrl("/treatments/exosomes") },
-      { "@type": "MedicalProcedure", name: "The 20M program", url: absoluteUrl("/treatments/20m-program") },
+      { "@type": "MedicalProcedure", name: "The MUSE Combo Program", url: absoluteUrl("/treatments/20m-program") },
       { "@type": "MedicalProcedure", name: "Peptide therapy", url: absoluteUrl("/treatments/peptide-therapy") },
       { "@type": "Service", name: "Six-month programs", url: absoluteUrl("/six-month-programs") },
       { "@type": "MedicalProcedure", name: "Hair restoration", url: absoluteUrl("/care/hair-restoration") },
