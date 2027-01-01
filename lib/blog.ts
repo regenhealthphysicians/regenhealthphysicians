@@ -112,6 +112,50 @@ export function tidyDescription(raw: string): string {
   return `${d.slice(0, cut > 0 ? cut : 156).replace(/[\s,;:–—-]+$/, "")}…`;
 }
 
+const FOUNDER_NAME =
+  /((?:Dr\.\s+(?:Ajit(?:pal)?\s+)?|Ajit(?:pal)?\s+)Dhaliwal(?:,\s*M\.?D\.?)?(?:,\s*MBA)?)(\s+and\s+(?:our|the|his)\s+(?:[A-Za-z]+\s+){0,3}team)?(['’]s)?/g;
+/** Mentions that stay on the founder: authorship, explaining a topic, and founding the practice. */
+const FOUNDER_KEEP_AFTER =
+  /^(?:\s+at\s+(?:RHPNY|Regen Health Physicians)(?:\s+NYC)?)?\s+(?:explains|explores|has built a practice|built the practice|is the founder|reviews the TRAVERSE)|^(?:\s+training and clinical experience|, Regen Health|: The Founder)/;
+const FOUNDER_KEEP_BEFORE =
+  /(?:founded|written|authored|reviewed|explained)\s+by\s+(?:\*\*)?$|\b(?:schedule from|therapy\. From)\s+$/i;
+const PLURAL_VERB =
+  /^(?:\s+at\s+[^,.]{3,40})?\s+(?:help|specialize|see|offer|treat|evaluate|work|provide|use|take|approach|combine|design|develop|assess|focus|believe|review|have|are|guide|build|integrate)\b/;
+const FOUNDER_PHRASES: [RegExp, string][] = [
+  [/combines board certification with specialized training/g, "has specialized training"],
+  [/has evaluated and treated hundreds of men/g, "evaluates and treats men"],
+  [/: The Physician Behind RHPNY/g, ": The Founder Behind RHPNY"],
+  [/Dhaliwal is a physician specializing in/g, "Dhaliwal is the founder of Regen Health Physicians, with a focus on"],
+  [/He is meticulous about/g, "We are meticulous about"],
+  [/the way he evaluates/g, "the way we evaluate"],
+  [/will explain his clinical assessment/g, "will explain the clinical assessment"],
+  [/ — he assesses the/g, " — we assess the"],
+  [/ — he develops a strategy/g, " — we develop a strategy"],
+  [/center of his integrative approach/g, "center of our integrative approach"],
+  [/Dhaliwal, MD, evaluates/g, "Dhaliwal evaluates"],
+];
+
+/** Patient care is described as the clinical team's work. The founder stays named as author and founder. */
+export function teamVoice(text: string): string {
+  if (!/Dhaliwal/.test(text)) return text;
+  let out = text;
+  for (const [from, to] of FOUNDER_PHRASES) out = out.replace(from, to);
+  out = out.replace(
+    FOUNDER_NAME,
+    (match: string, _name: string, team: string | undefined, possessive: string | undefined, offset: number, all: string) => {
+      const before = all.slice(Math.max(0, offset - 40), offset);
+      const after = all.slice(offset + match.length, offset + match.length + 70);
+      if (!team && (FOUNDER_KEEP_AFTER.test(after) || FOUNDER_KEEP_BEFORE.test(before))) return match;
+      const first = offset === 0 || /(?:[.!?:]\s+|\n\s*|#\s+|[-*]\s+|\*\*|\d\.\s+)$/.test(before);
+      const who = team && PLURAL_VERB.test(after) ? "clinicians" : "clinical team";
+      return (first ? "Our " : "our ") + who + (possessive || "");
+    },
+  );
+  return out
+    .replace(/(our clinical team) or a member of our (?:clinical )?team/gi, "$1")
+    .replace(/(['’]s) our (clinical team|clinicians)/g, "$1 $2");
+}
+
 function readPost(file: string): BlogPost {
   const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf8");
   const { data, content } = matter(raw);
@@ -133,11 +177,11 @@ function readPost(file: string): BlogPost {
     author: String(data.author || "RHPNY"),
     category,
     categorySlug,
-    description: tidyDescription(String(data.meta_description || "")),
+    description: teamVoice(tidyDescription(String(data.meta_description || ""))),
     canonical: absoluteUrl(`/blog/${slug}`),
     featuredImage: journalCoverFor(slug, title, categorySlug),
     flags: String(data.article_flags || data.flags || ""),
-    content: normalizeLinks(content),
+    content: teamVoice(normalizeLinks(content)),
     wordCount: words,
     readingTime: Math.max(1, Math.round(words / 200)),
   };
