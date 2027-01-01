@@ -59,7 +59,7 @@ export const RELATED_BY_PATH: Record<string, SeoLink[]> = {
     { href: "/blog/category/joints-and-pain", label: "Journal: joints and pain" },
   ],
   "/treatments/stem-cell-therapy": [
-    { href: "/treatments/20m-program", label: "The 20M program" },
+    { href: "/treatments/20m-program", label: "The MUSE Combo Program" },
     { href: "/treatments/exosomes", label: "Exosomes" },
     { href: "/learn/stem-cells-vs-exosomes", label: "Stem cells vs. exosomes" },
     { href: "/care/joints-and-pain", label: "Joints and pain" },
@@ -116,7 +116,7 @@ export const RELATED_BY_PATH: Record<string, SeoLink[]> = {
   ],
   "/packages": [
     { href: "/six-month-programs", label: "Six-month programs" },
-    { href: "/treatments/20m-program", label: "The 20M program" },
+    { href: "/treatments/20m-program", label: "The MUSE Combo Program" },
     { href: "/membership-programs", label: "Memberships" },
     { href: "/book", label: "Book a consultation" },
   ],
@@ -126,7 +126,7 @@ export const RELATED_BY_PATH: Record<string, SeoLink[]> = {
     { href: "/book", label: "Book a consultation" },
   ],
   "/six-month-programs": [
-    { href: "/treatments/20m-program", label: "The 20M program" },
+    { href: "/treatments/20m-program", label: "The MUSE Combo Program" },
     { href: "/packages", label: "Packages and financing" },
     { href: "/membership-programs", label: "Memberships" },
   ],
@@ -314,7 +314,7 @@ export const KEY_FACTS: Record<string, { heading?: string; facts: string[] }> = 
   },
   "/treatments/20m-program": {
     facts: [
-      "The 20M program is a physician-directed plan that includes pre-treatment labs, a written plan, an outpatient infusion, and follow-ups at 1, 3, and 6 months.",
+      "The MUSE Combo Program is a physician-directed plan that includes pre-treatment labs, a written plan, an outpatient infusion, and follow-ups at 1, 3, and 6 months.",
       "Stem cell products used in a plan of this kind are not approved by the FDA to treat any condition.",
       "Financing is offered by third-party lenders, subject to credit approval; terms vary.",
       "A consultation comes first. There is no obligation to proceed.",
@@ -360,7 +360,7 @@ export const PAGE_FAQS: Record<string, { question: string; answer: string }[]> =
     {
       question: "What regenerative treatments do you offer at Regen Health Physicians?",
       answer:
-        "We provide physician-led regenerative medicine services including stem cell therapy, platelet rich plasma (PRP), exosome therapy, peptide therapy, The 20M program, hair restoration, skin and aesthetic treatments, sexual health evaluation, and joint care and recovery programs. Treatment recommendations are individualized and tied to your specific goals and clinical evaluation.",
+        "We provide physician-led regenerative medicine services including stem cell therapy, platelet rich plasma (PRP), exosome therapy, peptide therapy, The MUSE Combo Program, hair restoration, skin and aesthetic treatments, sexual health evaluation, and joint care and recovery programs. Treatment recommendations are individualized and tied to your specific goals and clinical evaluation.",
     },
     {
       question: "Are stem cell treatments FDA-approved?",
@@ -585,7 +585,7 @@ export function serviceNameFor(path: string): string | null {
     "/treatments/prp": "PRP therapy",
     "/treatments/exosomes": "Exosome therapy",
     "/treatments/peptide-therapy": "Peptide therapy",
-    "/treatments/20m-program": "The 20M program",
+    "/treatments/20m-program": "The MUSE Combo Program",
     "/care/joints-and-pain": "Joints and pain care",
     "/care/hair-restoration": "Hair restoration",
     "/care/longevity": "Longevity and healthy aging",
