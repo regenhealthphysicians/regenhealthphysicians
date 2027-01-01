@@ -11,7 +11,7 @@ import "./muse.css";
 export const metadata: Metadata = {
   title: { absolute: "MUSE Combo Program for joint arthritis — RegenHealth Physicians" },
   description:
-    "There's another option for knee, hip and shoulder arthritis pain. The MUSE Combo Program is a physician-led, outpatient treatment planned around your joint. Stem cell and exosome therapies are not FDA-approved for osteoarthritis.",
+    "There's another option for knee, hip and shoulder arthritis pain. The MUSE Combo Program is a clinician-led, outpatient treatment planned around your joint. Stem cell and exosome therapies are not FDA-approved for osteoarthritis.",
   alternates: { canonical: "/joint" },
   robots: { index: false, follow: false },
 };
