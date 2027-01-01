@@ -8,7 +8,7 @@ export const LLMS_TXT = `# ${SITE_NAME}
 
 ${SITE_NAME} (RHPNY) is a physician-led clinic on Madison Avenue in New York City. Care starts with a consultation. A licensed physician reviews your history, imaging and labs when they exist, and tells you whether a regenerative or supportive plan is appropriate — or whether another kind of care is the better next step.
 
-Founder: Ajit Dhaliwal, MD, MBA, Founder, Clinical Strategy. Board certified in internal medicine (American Board of Internal Medicine), licensed in New York State.
+Founder and CEO: Ajit Dhaliwal, MD, MBA. MD from the Royal College of Surgeons in Ireland and internal medicine residency at Mount Sinai. Leads the company; care is provided by the clinical team.
 
 Lead Physician & Medical Director: Dr. Ravneet Dhaliwal. ${SITE_ORIGIN}/about
 
