@@ -116,7 +116,7 @@ export function BlogFooter() {
             <h2>Treatments</h2>
             <ul>
               <li><Link href="/treatments/stem-cell-therapy">Stem cell therapy</Link></li>
-              <li><Link href="/treatments/20m-program">The 20M program</Link></li>
+              <li><Link href="/treatments/20m-program">The MUSE Combo Program</Link></li>
               <li><Link href="/treatments/prp">PRP therapy</Link></li>
               <li><Link href="/treatments/exosomes">Exosomes</Link></li>
               <li><Link href="/treatments/peptide-therapy">Peptide therapy</Link></li>
