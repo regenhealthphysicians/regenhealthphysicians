@@ -9,9 +9,9 @@ import "./muse.css";
 
 // Same robots and canonical as the funnel's /joint layout (noindex, nofollow; canonical /joint).
 export const metadata: Metadata = {
-  title: { absolute: "MUSE stem cell program for joint arthritis — RegenHealth Physicians" },
+  title: { absolute: "MUSE Combo Program for joint arthritis — RegenHealth Physicians" },
   description:
-    "There's another option for knee, hip and shoulder arthritis pain. The MUSE stem cell program is a physician-led, outpatient treatment planned around your joint. Stem cell therapy is not FDA-approved for osteoarthritis.",
+    "There's another option for knee, hip and shoulder arthritis pain. The MUSE Combo Program is a physician-led, outpatient treatment planned around your joint. Stem cell and exosome therapies are not FDA-approved for osteoarthritis.",
   alternates: { canonical: "/joint" },
   robots: { index: false, follow: false },
 };
