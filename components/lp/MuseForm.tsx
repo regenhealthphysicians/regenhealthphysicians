@@ -182,7 +182,7 @@ export default function MuseForm() {
               </button>
             ))}
           </div>
-          <p style={{ margin: "16px 0 0", fontSize: 13, color: "#4A4A4A" }}>No obligation. A physician reviews every answer.</p>
+          <p style={{ margin: "16px 0 0", fontSize: 13, color: "#4A4A4A" }}>No obligation. A licensed clinician reviews every case.</p>
         </>
       )}
 
@@ -219,7 +219,7 @@ export default function MuseForm() {
 
       {step === 3 && (
         <>
-          <h2 style={{ ...S.h2, margin: "0 0 16px", fontSize: 22 }}>Three quick questions for Dr. Dhaliwal</h2>
+          <h2 style={{ ...S.h2, margin: "0 0 16px", fontSize: 22 }}>Three quick questions for our clinical team</h2>
           {MUSE_QUESTIONS.map((q) => (
             <fieldset key={q.id} style={{ border: 0, margin: "0 0 16px", padding: 0 }}>
               <legend style={{ fontSize: 15, fontWeight: 600, marginBottom: 8, padding: 0 }}>{q.title}</legend>
@@ -253,7 +253,7 @@ export default function MuseForm() {
       {step === 4 && lowCost && (
         <>
           <h2 style={{ ...S.h2, margin: "0 0 10px" }}>Start with <em>ongoing care.</em></h2>
-          <p style={{ margin: "0 0 18px", fontSize: 15, lineHeight: 1.55 }}>Joint membership gives you month-to-month, physician-led care for $299/month, with 30 days&apos; notice to cancel. It isn&apos;t credited toward the 20M MUSE stem cell program and isn&apos;t insurance.</p>
+          <p style={{ margin: "0 0 18px", fontSize: 15, lineHeight: 1.55 }}>Joint membership gives you month-to-month, clinician-led care for $299/month, with 30 days&apos; notice to cancel. It isn&apos;t credited toward the MUSE Combo Program and isn&apos;t insurance.</p>
           <a href="/joint/membership" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: 54, background: "#0F4A56", color: "#FFFFFF", borderRadius: 10, fontSize: 17, fontWeight: 600, textDecoration: "none" }}>See the membership</a>
         </>
       )}
