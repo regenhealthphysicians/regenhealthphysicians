@@ -25,6 +25,7 @@ export function ajitCredentialCards(flags: { [K in keyof typeof AJIT_CLAIM_FLAGS
       ? { label: "Training", value: "MD, Royal College of Surgeons in Ireland · MBA" }
       : { label: "Additional training", value: "MBA, Quantic School of Business and Technology" },
   );
+  cards.push({ label: "Residency", value: "Internal medicine, Mount Sinai" });
   return cards;
 }
 
